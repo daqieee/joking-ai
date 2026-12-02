@@ -3,7 +3,7 @@ Joking AI — 许可范围与鹈鹕模型归属说明
 本站整理归属说明；这不是上游 NOTICE 原文。
 核对日期：2026-10-25。权重来源与哈希的原始核对记录日期为 2026-10-24。
 
-本站原创源代码、文档、静态预设和独立手写的 Teapot GGUF 及其生成脚本，
+本站原创源代码、文档、静态预设和独立手写的 Teapot、Gemini 4 Og GGUF 及其生成脚本，
 采用根目录 LICENSE 中的 MIT License：
 Copyright (c) 2026 Joking AI contributors
 第三方项目、模型、运行时和图标保留各自的许可与版权声明，详见

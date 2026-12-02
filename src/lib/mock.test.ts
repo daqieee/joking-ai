@@ -15,10 +15,11 @@ const names = [
   ['歇会儿', '摸鱼', '躺平', '已读不回', '甩锅大师', '宇宙休假', '拟真'],
   ['小泡泡', '游一圈', '找零食', '鱼缸哲学', '深海会议', '宇宙鱼缸', '拟真'],
   ['眯一会', '伸懒腰', '巡逻纸箱', '猫爪审核', '全屋制霸', '宇宙午睡', '拟真'],
+  ['签收', '专家转交', '深度思考', '自评跑分', '自动修 Bug', '宇宙热寂', '拟真'],
 ]
 
-describe('six model local simulation', () => {
-  it('exposes only the six models with exactly seven model-specific levels', () => {
+describe('local model simulation', () => {
+  it('exposes seven models with exactly seven model-specific levels', () => {
     expect(MODELS.map((model) => model.id)).toEqual([
       'pelican-pro',
       'random-number',
@@ -26,6 +27,7 @@ describe('six model local simulation', () => {
       'acedia',
       'guppy',
       'miso',
+      'gemini-4-og',
     ])
     expect(DEFAULT_MODEL_ID).toBe('pelican-pro')
     MODELS.forEach((model, index) =>
@@ -33,7 +35,7 @@ describe('six model local simulation', () => {
     )
   })
 
-  it('gives all thirty-six local combinations an explicitly simulated process', () => {
+  it('gives every local combination an explicitly simulated process', () => {
     for (const model of MODELS) {
       const steps = []
       for (const [index, level] of getReasoningLevels(model.id).slice(0, 6).entries()) {
@@ -94,6 +96,32 @@ describe('six model local simulation', () => {
       expect(generateMockResponse('任意输入', 'teapot-gpt', level.id).content).toBe(TEAPOT_PRESET)
     }
     expect(TEAPOT_PRESET).toContain('418')
+  })
+
+  it('stamps any Og letter and changes its disposition at each level', () => {
+    const replies = getReasoningLevels('gemini-4-og')
+      .slice(0, 6)
+      .map((level) => generateMockResponse('你好', 'gemini-4-og', level.id))
+    expect(replies[0].content).toBe('收到。')
+    expect(
+      replies.every((reply) => reply.format === 'text' && reply.content.startsWith('收到。')),
+    ).toBe(true)
+    expect(new Set(replies.map((reply) => reply.content)).size).toBe(6)
+    expect(replies[3].content).toContain('118/100')
+    expect(replies[4].content).toContain('3 个子 Bug')
+  })
+
+  it.each([
+    ['请修一下这个 BUG', '程序科'],
+    ['参加跑分吗', '自评办'],
+    ['思考得怎么样了', '进度办'],
+    ['请看这张照片', '多模态科'],
+    ['请问多少钱', '财务科'],
+    ['🧪 你好', '总收发室'],
+  ])('routes the letter %s to %s during Og simulation', (prompt, desk) => {
+    const reply = generateMockResponse(prompt, 'gemini-4-og', 'medium')
+    expect(reply.stage?.steps[0]).toContain(`「${prompt}」已投递到${desk}`)
+    expect(reply.content).toContain(desk)
   })
 
   it('rejects empty prompts and never fakes seventh-level inference', () => {

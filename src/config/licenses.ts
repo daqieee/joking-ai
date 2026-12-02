@@ -132,6 +132,18 @@ export const LICENSE_ENTRIES: readonly LicenseEntry[] = [
     licenseTexts: [{ label: '本站 MIT License 全文', text: SITE_LICENSE }],
   },
   {
+    id: 'gemini-4-og',
+    name: 'Gemini 4 Og · 本站惰性模型',
+    license: 'MIT',
+    version: 'v1 F32 · 101,792 字节',
+    copyright: ['Copyright (c) 2026 Joking AI contributors'],
+    description:
+      '受元素梗图启发的非官方整活作品。本站编写模拟台词和微型 GGUF 权重，拟真档通过矩阵计算依次输出「收」「到」「。」。',
+    projectUrl: 'https://github.com/daqieee/joking-ai/blob/main/scripts/build-og-model.mjs',
+    licenseUrl: 'https://github.com/daqieee/joking-ai/blob/main/LICENSE',
+    licenseTexts: [{ label: '本站 MIT License 全文', text: SITE_LICENSE }],
+  },
+  {
     id: 'acedia',
     name: 'Acedia-1 · embeputer/acedia-1-gguf',
     license: 'Apache-2.0',

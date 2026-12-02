@@ -98,11 +98,13 @@ test('sends a suggested prompt and restores the conversation after reload', asyn
   for (let batch = 0; batch < 3; batch += 1) {
     const suggestions = page.locator('.prompt-card')
     await expect(suggestions).toHaveCount(4)
-    for (const [index, model] of (batch === 2
-      ? ['Acedia 摸鱼助手', 'Guppy 小鱼', 'Miso 猫猫', '随机数模型']
-      : ['鹈鹕 PRO', '随机数模型', 'TeapotGPT', '随机数模型']
-    ).entries()) {
-      if (index === 3) await selectModel(page, model)
+    const expectedModels = [
+      ['鹈鹕 PRO', '随机数模型', 'TeapotGPT', 'Gemini 4 Og'],
+      ['鹈鹕 PRO', '随机数模型', 'TeapotGPT', '随机数模型'],
+      ['Acedia 摸鱼助手', 'Guppy 小鱼', 'Miso 猫猫', '随机数模型'],
+    ][batch]
+    for (const [index, model] of expectedModels.entries()) {
+      if (index === 3 && batch > 0) await selectModel(page, model)
       const suggestion = suggestions.nth(index)
       suggestedText = (await suggestion.locator('.prompt-text').textContent())!
       await suggestion.click()
@@ -120,7 +122,7 @@ test('sends a suggested prompt and restores the conversation after reload', asyn
       )
       await expect(input).toHaveValue(suggestedText)
       await expect(
-        page.getByRole('button', { name: '选择模型：随机数模型', exact: true }),
+        page.getByRole('button', { name: `选择模型：${expectedModels[3]}`, exact: true }),
       ).toBeVisible()
     }
   }
@@ -246,14 +248,17 @@ test('shows user text literally and copies the exact local response', async ({ p
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected)
 })
 
-test('opens the six-model lab, selects a model and exposes help', async ({
+test('opens the model lab, selects a model and exposes help', async ({
   page,
   context,
 }, testInfo) => {
-  await page.getByRole('button', { name: /6 位 整活搭子/ }).click()
+  await page.getByRole('button', { name: /7 位 整活搭子/ }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog.locator('.lab-model-card')).toHaveCount(6)
+  await expect(dialog.locator('.lab-model-card')).toHaveCount(7)
+  const og = dialog.locator('.lab-model-card').filter({ hasText: 'Gemini 4 Og' })
+  await expect(og).toContainText('本站原创')
+  await expect(og.getByRole('link', { name: /原项目/ })).toHaveCount(0)
   for (const oldName of ['杠精 Pro', '废话大师', '职场嘴替', '猫言猫语']) {
     await expect(dialog.getByRole('button', { name: new RegExp(oldName) })).toHaveCount(0)
   }

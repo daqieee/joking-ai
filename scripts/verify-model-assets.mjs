@@ -15,6 +15,11 @@ const models = [
     bytes: 102_016,
     sha256: 'c2518744658bed4ab9795d7e509292f76df86f1494efa4bd4df59648a9771fef',
   },
+  {
+    file: new URL('../public/models/joking-og-v1-f32.gguf', import.meta.url),
+    bytes: 101_792,
+    sha256: '94fa8bd31aef43d0e80fe7e2657eaf1d6844bc1e09624c0db45c2776e1aa0a50',
+  },
 ]
 if (process.argv.includes('--pelican')) {
   models.push({

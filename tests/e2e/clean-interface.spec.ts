@@ -33,6 +33,7 @@ test('clean interface keeps theatre collapsed, supports switching and persists t
   )
   await expect(completed).not.toHaveAttribute('open')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await expect(page.getByRole('article', { name: 'TeapotGPT的回复' })).toHaveCSS('opacity', '1')
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze()

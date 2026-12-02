@@ -21,7 +21,13 @@ export const PROMPT_SETS = [
       icon: 'coffee',
       tone: 'rose',
     },
-    { category: '模拟剧场', text: '今天的整活仪式可以有多认真？', icon: 'orbit', tone: 'blue' },
+    {
+      category: '惰性收件处',
+      text: '请你修一下这个 Bug，别让它繁殖。',
+      modelId: 'gemini-4-og',
+      icon: 'orbit',
+      tone: 'blue',
+    },
   ],
   [
     {

@@ -133,6 +133,25 @@ export const MODELS: readonly ModelDefinition[] = [
         '首次加载约 14 MB 权重与词表，另需 ONNX 运行时；转换来源 phruut/meowllm-onnx。英文短句优先，输入会转为小写，只处理本轮输入；256 token 上下文，输入含格式最多 160 token。训练有限，可能不连贯，不能当作可靠助手。',
     },
   },
+  {
+    id: 'gemini-4-og',
+    name: 'Gemini 4 Og',
+    version: 'Og-118',
+    subtitle: '支持所有来信，擅长保持惰性。',
+    description:
+      '受元素梗图启发的非官方整活。给它报个 Bug、约场考试或催一下进度，看看一张收件回执能惊动多少位专家。',
+    tag: '惰性元素 · 混合借口',
+    icon: 'atom',
+    tone: 'lavender',
+    thinking: '正在请专家签收专家的签收单',
+    theatre: 'oganesson',
+    localModel: {
+      size: '约 102 KB',
+      provenance: '本站原创手写 GGUF',
+      description:
+        '首次发送加载 101,792 字节的本站手写权重。它未经训练，在浏览器内每次生成同一条回执「收到。」',
+    },
+  },
 ]
 
 const LEVEL_IDS: readonly ReasoningId[] = [
@@ -161,6 +180,18 @@ function theatreLevels(
 }
 
 const MODEL_REASONING_LEVELS: Readonly<Record<string, readonly ReasoningLevel[]>> = {
+  'gemini-4-og': theatreLevels(
+    ['签收', '专家转交', '深度思考', '自评跑分', '自动修 Bug', '宇宙热寂', '拟真'],
+    [
+      '盖一个章，只回两个字',
+      '替来信找一位擅长转交的专家',
+      '看看“快好了”能维持几个纪元',
+      '让出题人、选手和裁判共用一张工牌',
+      '给一只 Bug 登记三份出生证明',
+      '等最后一颗恒星下班再收件',
+      '在浏览器里运行本站手写的收件员 GGUF',
+    ],
+  ),
   acedia: theatreLevels(
     ['歇会儿', '摸鱼', '躺平', '已读不回', '甩锅大师', '宇宙休假', '拟真'],
     [

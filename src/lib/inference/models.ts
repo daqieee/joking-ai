@@ -29,6 +29,13 @@ export const INFERENCE_MODELS = {
     maxTokens: 16,
     format: 'text',
   },
+  'gemini-4-og': {
+    url: `${base}models/joking-og-v1-f32.gguf`,
+    bytes: 101_792,
+    nCtx: 512,
+    maxTokens: 8,
+    format: 'text',
+  },
   'pelican-pro': {
     url: PELICAN_URL,
     bytes: PELICAN_BYTES,
@@ -85,7 +92,7 @@ export function getCompletionPlan(modelId: InferenceModelId, userPrompt: string)
       }
     : {
         ...shared,
-        // Both toy models are input-independent. A constant BOS avoids treating
+        // These toy models are input-independent. A constant BOS avoids treating
         // a numeric prompt suffix as an already-generated answer and emitting EOS.
         prompt: '<s>',
         temperature: modelId === 'random-number' ? 1 : 0,

@@ -2,7 +2,7 @@
 
 这份指南面向想给 Joking AI 添加搞笑 AI 的贡献者。当前接口是仓库内部的**浏览器 TypeScript API**：界面调用 `generateReply()`，在本机模拟或运行 GGUF / ONNX。它没有 HTTP 路由、OpenAI 兼容接口、服务端推理或 API Key，也不是可以只注册一行配置的插件系统。
 
-先运行 [TeapotGPT 开发示例](../examples/teapot/index.html)，再参照本文添加自己的模型。六款现有模型的来源、能力边界与验收记录见[模型集成说明](model-integration.md)；提交 PR 的简明流程见 [CONTRIBUTING.md](../CONTRIBUTING.md)。下文描述当前源码，改动接口时请同时更新指南与示例。
+先运行 [TeapotGPT 开发示例](../examples/teapot/index.html)，再参照本文添加自己的模型。七款现有模型的来源、能力边界与验收记录见[模型集成说明](model-integration.md)；提交 PR 的简明流程见 [CONTRIBUTING.md](../CONTRIBUTING.md)。下文描述当前源码，改动接口时请同时更新指南与示例。
 
 ## 先跑一次 TeapotGPT
 
@@ -42,7 +42,7 @@ flowchart LR
 | `low`、`medium`、`high`、`extra`、`extreme`、`absurd` | `simulation`      | 六档本地预设台词与延时；不加载权重、WASM 或 wllama。                   |
 | `real`                                                | `wllama` / `onnx` | 发送时才懒加载推理模块，启动 Worker 并读取模型；选择“拟真”本身不下载。 |
 
-这七个 id 是固定的 `ReasoningId` 联合类型；每款模型可以给它们不同的显示名。模拟阶段是作者撰写的娱乐演出，不能表示为真实模型思维链。原有三款拟真模型使用固定触发输入；Acedia、Guppy 与 Miso 使用当前输入（不附带历史），且有各自语言与长度限制：传入 `prompt` 不代表权重会回答这个问题，GGUF 模板在 `getCompletionPlan()` 中，动物模板在 `animal-worker.ts` 中。
+这七个 id 是固定的 `ReasoningId` 联合类型；每款模型可以给它们不同的显示名。模拟阶段是作者撰写的娱乐演出，不能表示为真实模型思维链。原有三款模型与 Gemini 4 Og 的拟真档使用固定触发输入；Acedia、Guppy 与 Miso 使用当前输入（不附带历史），且有各自语言与长度限制：传入 `prompt` 不代表权重会回答这个问题，GGUF 模板在 `getCompletionPlan()` 中，动物模板在 `animal-worker.ts` 中。
 
 ## TypeScript 接口契约
 
@@ -89,7 +89,7 @@ interface ReplyResult {
 
 interface SimulationStage {
   simulated: true
-  kind: TheatreKind // 当前为 'pelican' | 'random' | 'teapot'
+  kind: TheatreKind // 当前为 'pelican' | 'random' | 'teapot' | 'acedia' | 'guppy' | 'miso' | 'oganesson'
   level: number // 当前模拟档位为 1～6
   steps: string[]
 }
@@ -168,7 +168,7 @@ Teapot 是小而完整的参照，因为它同时有模拟、真实权重、元�
 | 层次         | 当前实现与位置                                                                                                                                                                                                                                                  |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 来源与身份   | [上游 TeapotGPT](https://github.com/namishsaxena/teapot-gpt) 是 MIT 许可的规则、分类及词库应用，没有神经模型权重。本站 GGUF 是独立手写、未训练的玩具模型，不能说成转换了上游 checkpoint。来源与许可记录在 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。 |
-| 站点模型定义 | [config/models.ts](../src/config/models.ts) 中 `id: 'teapot-gpt'`、`icon: 'teapot'`、`tone: 'peach'`、`theatre: 'teapot'`，以及必填的 `upstream` 与 `localModel` 展示元数据。                                                                                   |
+| 站点模型定义 | [config/models.ts](../src/config/models.ts) 中 `id: 'teapot-gpt'`、`icon: 'teapot'`、`tone: 'peach'`、`theatre: 'teapot'`，以及 `upstream` 与 `localModel` 展示元数据。                                                                                         |
 | 七档         | 同文件的 `MODEL_REASONING_LEVELS` 通过内部 `theatreLevels()` 创建“温水、微沸、沸腾、高压、锅炉超频、宇宙茶道、拟真”。id 保持统一的七个值。                                                                                                                      |
 | 六档模拟     | [mock.ts](../src/lib/mock.ts) 的 `TEAPOT_STEPS` 提供六档阶段，`TEAPOT_PRESET` 是六档共用的固定中文 418 回复；不调用真实模型。                                                                                                                                   |
 | 真实资源     | [inference/models.ts](../src/lib/inference/models.ts) 的 `INFERENCE_MODELS['teapot-gpt']` 指向 `${import.meta.env.BASE_URL}models/joking-teapot-v1-f32.gguf`，实际文件在 `public/models/`，大小 102,016 字节。                                                  |
@@ -195,11 +195,11 @@ npm run test:inference
 
 ## 添加新搞笑 AI 时逐项改什么
 
-当前结构针对六款模型写了若干分支。新增模型应逐项核对下面的文件，而不是复制 Teapot 配置后就算完成。先决定笑点、六档结果规则、真实模型能力及输出格式，再实现。
+当前结构针对各款模型写了若干分支。新增模型应逐项核对下面的文件，而不是复制 Teapot 配置后就算完成。先决定笑点、六档结果规则、真实模型能力及输出格式，再实现。
 
 ### 1. 模型定义与七档
 
-- 在 [src/types.ts](../src/types.ts) 核对 `ModelDefinition`。当前 `id` 是字符串；`name`、`version`、`subtitle`、`description`、`tag`、`icon`、`tone`、`thinking`、`theatre`、`upstream` 和 `localModel` 都是必填。`upstream` 要有 `url`、`license`；`localModel` 要有 `size`、`provenance`、`description`。后者是展示元数据，真正下载地址不在这里。
+- 在 [src/types.ts](../src/types.ts) 核对 `ModelDefinition`。当前 `id` 是字符串；`name`、`version`、`subtitle`、`description`、`tag`、`icon`、`tone`、`thinking`、`theatre` 和 `localModel` 都是必填。引用上游项目时用 `upstream` 提供 `url` 与 `license`。本站原创模型如 Gemini 4 Og 可省略 `upstream`；`localModel` 要有 `size`、`provenance`、`description`。后者是展示元数据，真正下载地址不在这里。
 - 需要新图标、颜色或模拟剧场时，分别扩充 `ModelIcon`、`ModelTone`、`TheatreKind` 联合类型，随后补齐对应 UI 映射。复用已有值也要确认不会继承错误的结果规则。
 - 在 [src/config/models.ts](../src/config/models.ts) 的 `MODELS` 增加唯一、稳定的 id，并为 `MODEL_REASONING_LEVELS` 增加全部七档。`theatreLevels()` 是本文件私有 helper，可在本文件复用，不能从其他模块直接 import。前六档提供合理的阶段延时，第七档必须是 `real`。
 
@@ -221,7 +221,7 @@ npm run test:inference
 ### 4. 图标、场景、正文与刷新恢复
 
 - [Brand.tsx](../src/components/Brand.tsx) 的 `icons` 映射要支持新的 `ModelIcon`；[SimulationStage.tsx](../src/components/SimulationStage.tsx) 的 `icons`、`scenes` 映射要支持新的 `TheatreKind`。新 tone / scene 按需补 [styles.css](../src/styles.css)，并检查窄屏。
-- **同步 [storage.ts](../src/lib/storage.ts) 的 `isStage()` kind 白名单。** 目前只允许 `pelican / random / teapot`，档位须 1～6，最多 12 个阶段、每条最多 4000 个码元。新 kind 若未加入，会使消息校验失败，进而让含该消息的整条 conversation 在刷新时被过滤。
+- [storage.ts](../src/lib/storage.ts) 的 `isStage()` 从 `MODELS` 读取已注册的剧场类型。阶段数据须使用 1～6 档，每次最多 12 个阶段，每条台词最多 4000 个码元。用存储往返测试检查刷新后的回执和演出记录。
 - 若新模型返回 HTML，检查 [useChat.ts](../src/hooks/useChat.ts) 的 `preservePartial()`：目前只有 `modelId === 'pelican-pro'` 会把停止后的部分正文保存为 HTML。新增 HTML 模型必须同步调整格式判断。
 - [ChatMessages.tsx](../src/components/ChatMessages.tsx) 对完整回复按 `format` 渲染，但当前会把所有 `format === 'html'` 且 `provider === 'simulation'` 的回复标作 preset。[HtmlPreview.tsx](../src/components/HtmlPreview.tsx) 的“预设文件”却固定指向 `pelican.html`，iframe 标题也仍是鹈鹕。新增 HTML 模拟模型要一起改 preset 传递或文件映射及标题，避免链接到错误预设；继续使用现有隔离预览，不直接把生成 HTML 插进聊天 DOM。
 - 首页灵感卡片在 [src/config/prompts.ts](../src/config/prompts.ts)，按需新增或联动到模型；不是每个新模型都必须有首页卡片。
@@ -232,7 +232,7 @@ npm run test:inference
 - 更新 [scripts/verify-model-assets.mjs](../scripts/verify-model-assets.mjs) 的资源清单、精确大小与 SHA-256。自制权重提供可复现 builder；不要只把未知来源的 GGUF 放进目录。
 - 在 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) 记录真实来源、固定版本、许可和本站修改；如果上游只是规则应用或灵感来源，明确说明，别声称存在未提供的 checkpoint。`upstream` 展示字段也应与通知一致。
 - 同步 [src/config/licenses.ts](../src/config/licenses.ts) 的许可页条目，保留项目名称、精确版本或修订、版权、上游链接与完整许可。需要时更新 [NOTICE](../NOTICE)；上游附带 NOTICE 的项目须保留相关通知，本站补充归属说明应清楚标明。本站原创部分采用 [MIT License](../LICENSE)，第三方模型与依赖仍按各自许可使用，不能统一改成本站 MIT。
-- 更新相关单元与浏览器测试。现有 [mock.test.ts](../src/lib/mock.test.ts)、[storage.test.ts](../src/lib/storage.test.ts) 和 [model-integration.spec.ts](../tests/e2e/model-integration.spec.ts) 等存在六模型枚举、数量和结果期望，新增模型时逐项扩展，保留原有三款行为断言。模型实验室、来源链接、首页卡片的测试也要按变更同步，不能仅删掉断言让测试变绿。
+- 更新相关单元与浏览器测试。现有 [mock.test.ts](../src/lib/mock.test.ts)、[storage.test.ts](../src/lib/storage.test.ts) 和 [model-integration.spec.ts](../tests/e2e/model-integration.spec.ts) 等存在模型枚举、数量和结果期望，新增模型时逐项扩展，保留原有三款行为断言。模型实验室、来源链接、首页卡片的测试也要按变更同步，不能仅删掉断言让测试变绿。
 
 ## 本地验证与 PR 交付
 

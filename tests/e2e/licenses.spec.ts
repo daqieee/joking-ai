@@ -76,6 +76,7 @@ test('direct access and refresh show complete attributions without loading model
     ['acedia', 'Apache-2.0'],
     ['guppy', 'MIT'],
     ['miso', 'phanii9'],
+    ['gemini-4-og', 'Joking AI contributors'],
     ['onnxruntime-web', 'Microsoft Corporation'],
   ]) {
     await expect(page.locator(`#project-${id}`)).toContainText(expected)

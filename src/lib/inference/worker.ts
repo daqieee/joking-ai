@@ -59,7 +59,7 @@ scope.onmessage = async ({ data: request }) => {
           : {}),
         // A fixed BOS template also protects these input-independent toy models
         // if a future caller switches to the chat-completion API.
-        ...(['random-number', 'teapot-gpt'].includes(modelId)
+        ...(['random-number', 'teapot-gpt', 'gemini-4-og'].includes(modelId)
           ? { chat_template: '{{ bos_token }}' }
           : {}),
         progressCallback: ({ loaded, total }: { loaded: number; total: number }) => {

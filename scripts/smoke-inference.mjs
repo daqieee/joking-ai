@@ -249,7 +249,7 @@ try {
 
   for (const modelId of pelicanOnly || upstreamOnly
     ? []
-    : ['random-number', 'teapot-gpt', 'random-number']) {
+    : ['random-number', 'teapot-gpt', 'gemini-4-og', 'random-number']) {
     const run = await page.evaluate(async (modelId) => {
       const progress = []
       const snapshots = []
@@ -268,6 +268,7 @@ try {
       return { modelId, ms, ...result, progress, snapshots }
     }, modelId)
     if (modelId === 'random-number') assert.match(run.content.trim(), /^(?:100|[1-9]?\d)$/)
+    else if (modelId === 'gemini-4-og') assert.equal(run.content, '收到。')
     else
       assert.equal(run.content, "418 · I'm a teapot.\n我是本站手写权重的小茶壶，只负责拒绝煮咖啡。")
     assert.equal(run.incomplete, undefined)

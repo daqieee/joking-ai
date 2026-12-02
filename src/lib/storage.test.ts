@@ -33,7 +33,7 @@ function conversation(id = 'chat-1'): Conversation {
 }
 
 describe('browser conversation persistence', () => {
-  it('round-trips all thirty-six simulation stages and all six selected models', () => {
+  it('round-trips every model and its six simulation stages', () => {
     for (const model of MODELS) {
       const chat = { ...conversation(), modelId: model.id }
       chat.messages = getReasoningLevels(model.id)

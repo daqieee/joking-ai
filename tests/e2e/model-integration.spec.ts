@@ -33,6 +33,11 @@ const modelCases = [
     name: 'Miso 猫猫',
     levels: ['眯一会', '伸懒腰', '巡逻纸箱', '猫爪审核', '全屋制霸', '宇宙午睡', '拟真'],
   },
+  {
+    id: 'gemini-4-og',
+    name: 'Gemini 4 Og',
+    levels: ['签收', '专家转交', '深度思考', '自评跑分', '自动修 Bug', '宇宙热寂', '拟真'],
+  },
 ] as const
 
 const ggufPattern = /\.gguf(?:\?|$)/i
@@ -82,14 +87,14 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./')
 })
 
-test('offers all six models, their seven levels, and preserves level ids and drafts', async ({
+test('offers every model and its seven levels, and preserves level ids and drafts', async ({
   page,
 }) => {
   const input = page.getByRole('textbox', { name: '消息', exact: true })
   await input.fill('这是跨模型保留的草稿')
   await page.getByRole('button', { name: /^选择模型：/ }).click()
   const models = page.getByRole('listbox', { name: '选择模型', exact: true })
-  await expect(models.getByRole('option')).toHaveCount(6)
+  await expect(models.getByRole('option')).toHaveCount(modelCases.length)
   for (const oldName of ['杠精 Pro', '废话大师', '职场嘴替', '猫言猫语']) {
     await expect(models.getByRole('option', { name: new RegExp(oldName) })).toHaveCount(0)
   }
@@ -169,6 +174,9 @@ for (const model of modelCases) {
         await expect(preview).toHaveAttribute('srcdoc', /鹈鹕/)
       } else if (model.id === 'teapot-gpt') {
         await expect(reply.locator('.message-text')).toContainText('418')
+      } else if (model.id === 'gemini-4-og') {
+        await expect(reply.locator('.message-text')).toHaveText(/^收到。/)
+        await expect(reply.locator('[data-kind="oganesson"] .stage-scene')).toContainText('Og')
       } else {
         await expect(reply.locator('.message-text')).not.toBeEmpty()
         await expect(reply.locator('.message-text')).not.toContainText('418')
@@ -231,6 +239,10 @@ for (const model of modelCases) {
       expect(preset.status()).toBe(200)
       expect(preset.headers()['content-type']).toContain('text/html')
       expect(await preset.body()).toEqual(Buffer.from(contents[0], 'utf8'))
+    } else if (model.id === 'gemini-4-og') {
+      expect(
+        new Set(messages.map((message: { content: string }) => message.content)).size,
+      ).toBeGreaterThan(1)
     } else {
       expect(new Set(messages.map((message: { content: string }) => message.content)).size).toBe(1)
     }
@@ -343,6 +355,41 @@ test('keeps malicious restored HTML isolated and removes frame navigation and ex
   expect(await page.locator('body').getAttribute('data-compromised')).toBeNull()
   expect(externalRequests).toEqual([])
   expect(dialogs).toEqual([])
+})
+
+test('Og can stop its heat-death simulation and retry a real GGUF receipt in clean mode', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: '纯净版', exact: true }).click()
+  await selectModel(page, 'Gemini 4 Og')
+  await selectLevel(page, 5)
+  await start(page, '请思考到下一个宇宙')
+  await expect(page.locator('.pending-message .clean-stage')).toBeVisible()
+  await page.getByRole('button', { name: '停止生成', exact: true }).click()
+  await expect(page.locator('.assistant-message')).toHaveCount(0)
+  await selectLevel(page, 6)
+  const weight = '**/models/joking-og-v1-f32.gguf'
+  expect(resourcesByPage.get(page)).toEqual([])
+  await page.route(weight, (route) => route.fulfill({ status: 503, body: 'unavailable' }))
+  await start(page, '签收这颗原子')
+  const retry = page.getByRole('button', { name: '重试生成', exact: true })
+  await expect(retry).toBeVisible({ timeout: 45_000 })
+  await page.unroute(weight)
+  const download = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'GET' &&
+      response.url().endsWith('/models/joking-og-v1-f32.gguf') &&
+      response.ok(),
+  )
+  await retry.click()
+  const weights = await download
+  expect((await weights.body()).length).toBe(101_792)
+  await waitForReply(page, 1, 45_000)
+  await page.reload()
+  const receipt = page.getByRole('article', { name: 'Gemini 4 Og的回复', exact: true })
+  await expect(receipt.locator('.message-text')).toHaveText('收到。')
+  await expect(receipt.locator('.mock-label')).toHaveText('GGUF · 本地推理')
+  await expect(page.locator('.user-message')).toHaveCount(2)
 })
 
 test('discloses real-mode download size, reports failed downloads and allows a fresh generation', async ({
@@ -521,13 +568,13 @@ test('switching chats cancels an active real download before an old error can af
   }
 })
 
-test('six-model menus, seven-level menus, lab and replies fit 320px without axe violations', async ({
+test('model menus, seven-level menus, lab and replies fit 320px without axe violations', async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 740 })
   await page.getByRole('button', { name: /^选择模型：/ }).click()
   const models = page.getByRole('listbox', { name: '选择模型', exact: true })
-  await expect(models.getByRole('option')).toHaveCount(6)
+  await expect(models.getByRole('option')).toHaveCount(modelCases.length)
   const modelBox = await models.boundingBox()
   expect(modelBox!.x).toBeGreaterThanOrEqual(0)
   expect(modelBox!.x + modelBox!.width).toBeLessThanOrEqual(320)

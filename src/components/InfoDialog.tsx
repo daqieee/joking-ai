@@ -72,15 +72,21 @@ export default function InfoDialog({
                   </h3>
                   <p>{model.description}</p>
                   <div className="lab-card-source">
-                    <a
-                      href={model.upstream.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`查看 ${model.name} 原项目（新标签页）`}
-                    >
-                      原项目 <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                    <span>上游 · {model.upstream.license}</span>
+                    {model.upstream ? (
+                      <>
+                        <a
+                          href={model.upstream.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`查看 ${model.name} 原项目（新标签页）`}
+                        >
+                          原项目 <ArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                        <span>上游 · {model.upstream.license}</span>
+                      </>
+                    ) : (
+                      <span>本站原创 · MIT</span>
+                    )}
                   </div>
                   <button
                     className="lab-card-cta"
@@ -98,9 +104,8 @@ export default function InfoDialog({
               ))}
             </div>
             <p className="dialog-note">
-              每款恰好七档：前六档是假装推理的本地演出，拟真档发送后才下载权重
-              并在浏览器内推理。Teapot 拟真为本站手写、未训练的微型 GGUF，并非原项目模型。新加入的
-              Acedia、小鱼与猫猫为真实训练的小模型，英文优先，仅供娱乐。
+              前六档在本地演出。选择拟真并发送消息，浏览器会下载并运行权重。 TeapotGPT 和 Gemini 4
+              Og 使用本站手写的微型 GGUF。Acedia、小鱼和猫猫适合用英文聊天。
             </p>
           </>
         ) : (
@@ -111,7 +116,8 @@ export default function InfoDialog({
                 <div>
                   <h3>挑一个搭子</h3>
                   <p>
-                    在输入区右下角选择搭子。骑车、抽签、泡茶、摸鱼，或和鱼猫聊聊。模型卡可查看原项目与许可。
+                    在输入区右下角选择搭子。试试找茶壶煮咖啡，或请 Gemini 4 Og 修个
+                    Bug。模型实验室里能查看每款模型的玩法和来源。
                   </p>
                 </div>
               </li>
@@ -120,9 +126,9 @@ export default function InfoDialog({
                 <div>
                   <h3>调一点强度</h3>
                   <p>
-                    前六档只改变假装推理的台词、动画和等待时间。鹈鹕最终显示固定 HTML，茶壶交付预设
-                    418；随机数正文只有 0～100 的一个整数。拟真档才运行 GGUF 或
-                    ONNX。新增小模型仅处理本轮输入，不理解聊天历史。
+                    前六档会分阶段演出。试试把 Gemini 4 Og
+                    从「签收」调到「宇宙热寂」，看看一张回执要走多少道手续。第七档「拟真」会在浏览器运行
+                    GGUF 或 ONNX 权重。
                   </p>
                 </div>
               </li>

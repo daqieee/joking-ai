@@ -14,7 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:models": "node scripts/build-teapot-model.mjs --check && node scripts/verify-model-assets.mjs",
+    "test:models": "node scripts/build-teapot-model.mjs --check && node scripts/build-og-model.mjs --check && node scripts/verify-model-assets.mjs",
     "test:inference:added": "node scripts/smoke-added-models.mjs",
     "test:inference": "node scripts/smoke-inference.mjs",
     "test:inference:pelican": "node scripts/smoke-inference.mjs --pelican-only",

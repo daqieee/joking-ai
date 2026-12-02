@@ -15,7 +15,7 @@ afterEach(() => {
 })
 
 describe('local provider dispatch', () => {
-  it('plays all thirty-six simulated processes without invoking inference', async () => {
+  it('plays all simulated processes without invoking inference', async () => {
     for (const model of MODELS) {
       for (const level of getReasoningLevels(model.id).slice(0, 6)) {
         const stages: SimulationStage[] = []
@@ -84,6 +84,7 @@ describe('local provider dispatch', () => {
     ['acedia', 'wllama'],
     ['guppy', 'onnx'],
     ['miso', 'onnx'],
+    ['gemini-4-og', 'wllama'],
   ])('labels genuine %s inference with %s', async (modelId, provider) => {
     vi.mocked(generateLocalInference).mockResolvedValueOnce({ content: 'hello', format: 'text' })
     await expect(
@@ -96,7 +97,7 @@ describe('local provider dispatch', () => {
     ).resolves.toEqual({ content: 'hello', format: 'text', provider })
   })
 
-  it.each(['acedia', 'guppy', 'miso'])(
+  it.each(['acedia', 'guppy', 'miso', 'gemini-4-og'])(
     'routes %s real mode without falling back on simulation',
     async (modelId) => {
       const failure = new Error('model unavailable')

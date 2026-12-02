@@ -4,6 +4,7 @@ import {
   findModel,
   getModel,
   getReasoning,
+  MODELS,
 } from '../config/models'
 import type { ChatSnapshot, Conversation, Message, SimulationStage } from '../types'
 
@@ -30,7 +31,7 @@ function isStage(value: unknown): value is SimulationStage {
   return (
     isObject(value) &&
     value.simulated === true &&
-    ['pelican', 'random', 'teapot', 'acedia', 'guppy', 'miso'].includes(String(value.kind)) &&
+    MODELS.some((model) => model.theatre === value.kind) &&
     typeof value.level === 'number' &&
     Number.isInteger(value.level) &&
     value.level >= 1 &&

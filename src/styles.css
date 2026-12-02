@@ -2503,6 +2503,99 @@ h1 {
 .pelican.level-6 .stage-character {
   transform: scale(1.7);
 }
+.simulation-stage.oganesson {
+  background: #f6f5fc;
+  border-color: #dfddef;
+  color: #474464;
+}
+.oganesson .stage-heading > span,
+.oganesson .stage-note {
+  color: #645f78;
+}
+.oganesson.is-active .stage-steps li:last-child {
+  color: #403169;
+}
+.oganesson .og-scene {
+  gap: clamp(16px, 5%, 36px);
+  padding: 12px;
+  border: 0;
+  color: #f5f7ff;
+  background:
+    radial-gradient(ellipse at 68% 140%, #524187 0%, transparent 61%),
+    linear-gradient(115deg, #172741, #252b58 62%, #302d57);
+}
+.og-tile {
+  position: relative;
+  display: flex;
+  flex: 0 0 68px;
+  height: 70px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 8px;
+  border: 1px solid #b8d8fc;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #365f87, #35416d 58%, #685283);
+  box-shadow:
+    inset 0 1px 5px #d7faff38,
+    0 3px 16px #10183059;
+}
+.og-number,
+.og-readout dd {
+  font-variant-numeric: tabular-nums;
+}
+.og-number {
+  font-size: 10px;
+  line-height: 1;
+}
+.og-tile strong {
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+.og-name {
+  margin-top: 3px;
+  font-size: 7px;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.og-readout {
+  display: grid;
+  min-width: 80px;
+  margin: 0;
+}
+.og-readout > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+}
+.og-readout > div + div {
+  border-top: 1px solid #7678a0;
+}
+.og-readout dt {
+  color: #d0d9f0;
+  font-size: 11px;
+}
+.og-readout dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oganesson.is-active .og-tile {
+    animation: og-glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes og-glow {
+    to {
+      box-shadow:
+        inset 0 1px 5px #d7faff66,
+        0 0 14px #99bdff66;
+    }
+  }
+}
 .html-result {
   border: 1px solid #dbe3d1;
   border-radius: 10px;

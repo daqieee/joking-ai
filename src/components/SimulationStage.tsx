@@ -11,6 +11,49 @@ const scenes = {
   miso: '纸箱巡逻模拟',
 }
 
+function OganessonScene({ stepCount }: { stepCount: number }) {
+  return (
+    <div className="stage-scene og-scene">
+      <span className="og-tile" role="img" aria-label="118 号元素 Og，Oganesson">
+        <span className="og-number">118</span>
+        <strong lang="en">Og</strong>
+        <span className="og-name" lang="en">
+          Oganesson
+        </span>
+      </span>
+      <dl className="og-readout">
+        <div>
+          <dt>模拟步数</dt>
+          <dd>{stepCount}</dd>
+        </div>
+        <div>
+          <dt>反应次数</dt>
+          <dd>0</dd>
+        </div>
+      </dl>
+    </div>
+  )
+}
+
+function StageScene({ stage }: { stage: Stage }) {
+  if (stage.kind === 'oganesson') return <OganessonScene stepCount={stage.steps.length} />
+  const Icon = icons[stage.kind]
+  return (
+    <div className="stage-scene" aria-hidden="true">
+      <span className="stage-orbit" />
+      <span className="stage-character">
+        <Icon size={34} strokeWidth={1.4} />
+      </span>
+      <span className="stage-particles">
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="stage-caption">{scenes[stage.kind]}</span>
+    </div>
+  )
+}
+
 export default function SimulationStage({
   stage,
   active = false,
@@ -20,7 +63,6 @@ export default function SimulationStage({
   active?: boolean
   clean?: boolean
 }) {
-  const Icon = icons[stage.kind]
   if (clean)
     return (
       <details className="clean-stage" aria-label="模拟演出 · 非真实推理">
@@ -48,18 +90,7 @@ export default function SimulationStage({
         <strong>模拟演出 · 非真实推理</strong>
         <span>假装推理 {stage.level} / 6</span>
       </div>
-      <div className="stage-scene" aria-hidden="true">
-        <span className="stage-orbit" />
-        <span className="stage-character">
-          <Icon size={34} strokeWidth={1.4} />
-        </span>
-        <span className="stage-particles">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="stage-caption">{scenes[stage.kind]}</span>
-      </div>
+      <StageScene stage={stage} />
       {active ? (
         <ol className="stage-steps">
           {stage.steps.map((step, index) => (

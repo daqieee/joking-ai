@@ -1,7 +1,8 @@
 export type ReasoningId = 'low' | 'medium' | 'high' | 'extra' | 'extreme' | 'absurd' | 'real'
-export type ModelIcon = 'bird' | 'dice' | 'teapot' | 'sleepy' | 'fish' | 'cat'
+export type ModelIcon = 'bird' | 'dice' | 'teapot' | 'sleepy' | 'fish' | 'cat' | 'atom'
 export type ModelTone = 'sage' | 'peach' | 'lavender'
-export type TheatreKind = 'pelican' | 'random' | 'teapot' | 'acedia' | 'guppy' | 'miso'
+export type TheatreKind =
+  'pelican' | 'random' | 'teapot' | 'acedia' | 'guppy' | 'miso' | 'oganesson'
 
 export interface ReasoningLevel {
   id: ReasoningId
@@ -23,7 +24,7 @@ export interface ModelDefinition {
   tone: ModelTone
   thinking: string
   theatre: TheatreKind
-  upstream: {
+  upstream?: {
     url: string
     license: string
   }

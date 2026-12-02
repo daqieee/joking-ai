@@ -1,6 +1,7 @@
 import { getModel, getReasoning, getReasoningLevels } from '../config/models'
 import type { ReasoningId, ReplyResult, SimulationStage } from '../types'
 import pelicanPreset from '../assets/pelican.html?raw'
+import { simulateOganesson } from './oganesson'
 
 export const MAX_MESSAGE_LENGTH = 4000
 
@@ -258,6 +259,7 @@ export function generateMockResponse(
   const level = getReasoning(reasoningId, model.id)
   if (level.id === 'real') throw new Error('拟真档必须使用真实 GGUF / ONNX provider')
   const index = getReasoningLevels(model.id).findIndex((item) => item.id === level.id)
+  if (model.theatre === 'oganesson') return simulateOganesson(input, summarizeTopic(input), index)
   const steps = {
     pelican: PELICAN_STEPS,
     random: RANDOM_STEPS,
