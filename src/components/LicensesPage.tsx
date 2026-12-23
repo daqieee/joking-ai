@@ -5,7 +5,11 @@ import { BrandMark } from './Brand'
 const base = import.meta.env.BASE_URL
 const originalFiles = [
   { name: 'LICENSE', description: '本站 MITNC-1.0 许可', path: 'LICENSE' },
-  { name: 'LICENSE-MIT-LEGACY.txt', description: '既有 MIT 许可', path: 'LICENSE-MIT-LEGACY.txt' },
+  {
+    name: 'LICENSE-MIT-LEGACY.txt',
+    description: '既有 MIT 许可',
+    path: 'LICENSE-MIT-LEGACY.txt',
+  },
   { name: 'NOTICE', description: '鹈鹕模型声明', path: 'NOTICE' },
   {
     name: 'THIRD_PARTY_NOTICES.md',
@@ -89,9 +93,7 @@ export default function LicensesPage() {
                   </div>
                   <span className="license-badge">MITNC-1.0</span>
                 </div>
-                <p>
-                  本站原创代码采用 MITNC-1.0（源码公开许可）。第三方资源及既有 MIT 权重保留原有许可。
-                </p>
+                <p>原创代码采用 MITNC-1.0。第三方资源及既有 MIT 权重保留原许可。</p>
                 {siteCopyright && <p className="license-copyright">{siteCopyright}</p>}
                 <details className="license-text">
                   <summary>查看本站 MITNC-1.0 许可全文</summary>
