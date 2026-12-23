@@ -25,13 +25,13 @@ test('opens licenses from the sidebar and returns to the saved conversation', as
   const stored = await page.evaluate(() => localStorage.getItem('joking-ai.chats.v1'))
 
   await openSidebar(page)
-  const entry = page.locator('aside').getByRole('link', { name: '开源许可', exact: true })
+  const entry = page.locator('aside').getByRole('link', { name: '许可与版权', exact: true })
   await expect(entry).toHaveAttribute('href', '/joking-ai/licenses/')
   await entry.click()
   await expect(page).toHaveURL(/\/joking-ai\/licenses\/$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('开源许可与版权')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('许可与版权')
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('开源许可与版权')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('许可与版权')
   await page.locator('header').getByRole('link', { name: '返回聊天', exact: true }).click()
   await expect(page).toHaveURL(/\/joking-ai\/$/)
   await expect(page.locator('.user-message-content')).toHaveText('认真保留这一段脑洞')
@@ -62,16 +62,19 @@ test('direct access and refresh show complete attributions without loading model
   })
   const response = await page.goto('licenses/')
   expect(response?.status()).toBe(200)
-  await expect(page).toHaveTitle('开源许可与版权 — Joking AI')
+  await expect(page).toHaveTitle('许可与版权 — Joking AI')
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('开源许可与版权')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('许可与版权')
   expect(await page.locator('script[type="module"]').getAttribute('src')).toMatch(
     /^\/joking-ai\/assets\/licenses-[\w-]+\.js$/,
   )
 
-  await page.getByText('查看本站 MIT 许可全文', { exact: true }).click()
+  await page.getByText('查看本站 MITNC-1.0 许可全文', { exact: true }).click()
   await expect(page.locator('#site-license pre')).toContainText('Permission is hereby granted')
   await expect(page.locator('#site-license pre')).toContainText('Joking AI contributors')
+  await expect(page.locator('#site-license pre')).toContainText('LicenseRef-MITNC-1.0')
+  await expect(page.locator('#project-joking-teapot .license-badge')).toHaveText('MIT')
+  await expect(page.locator('#project-gemini-4-og .license-badge')).toHaveText('MIT')
   for (const [id, expected] of [
     ['acedia', 'Apache-2.0'],
     ['guppy', 'MIT'],
@@ -129,6 +132,7 @@ test('serves the original license documents as exact standalone text files', asy
 }) => {
   const files = [
     { url: 'LICENSE', source: 'LICENSE' },
+    { url: 'LICENSE-MIT-LEGACY.txt', source: 'LICENSE-MIT-LEGACY.txt' },
     { url: 'NOTICE', source: 'NOTICE' },
     { url: 'THIRD_PARTY_NOTICES.md', source: 'THIRD_PARTY_NOTICES.md' },
     {

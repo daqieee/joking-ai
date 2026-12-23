@@ -4,7 +4,8 @@ import { BrandMark } from './Brand'
 
 const base = import.meta.env.BASE_URL
 const originalFiles = [
-  { name: 'LICENSE', description: '本站 MIT 许可', path: 'LICENSE' },
+  { name: 'LICENSE', description: '本站 MITNC-1.0 许可', path: 'LICENSE' },
+  { name: 'LICENSE-MIT-LEGACY.txt', description: '既有 MIT 许可', path: 'LICENSE-MIT-LEGACY.txt' },
   { name: 'NOTICE', description: '鹈鹕模型声明', path: 'NOTICE' },
   {
     name: 'THIRD_PARTY_NOTICES.md',
@@ -46,14 +47,14 @@ export default function LicensesPage() {
             <Scale size={15} aria-hidden="true" />
             BUILT WITH OPEN SOURCE
           </p>
-          <h1>开源许可与版权</h1>
+          <h1>许可与版权</h1>
           <p className="license-intro">
             脑洞可以离谱，归属需要认真。
             <br />
             感谢让 Joking AI 运转起来的开源项目与创作者。
           </p>
           <div className="license-hero-meta">
-            <span>本站原创代码 · MIT</span>
+            <span>本站原创代码 · MITNC-1.0</span>
             <span>{LICENSE_ENTRIES.length} 项项目与组件</span>
             <span>许可原文随站提供</span>
           </div>
@@ -86,13 +87,15 @@ export default function LicensesPage() {
                     <p className="license-card-eyebrow">JOKING AI</p>
                     <h3>本站原创代码</h3>
                   </div>
-                  <span className="license-badge">MIT</span>
+                  <span className="license-badge">MITNC-1.0</span>
                 </div>
-                <p>本站原创代码采用 MIT 许可。第三方代码、图标与模型遵循各自的许可。</p>
+                <p>
+                  本站原创代码采用 MITNC-1.0（源码公开许可）。第三方资源及既有 MIT 权重保留原有许可。
+                </p>
                 {siteCopyright && <p className="license-copyright">{siteCopyright}</p>}
                 <details className="license-text">
-                  <summary>查看本站 MIT 许可全文</summary>
-                  <pre tabIndex={0} role="region" aria-label="本站 MIT 许可全文">
+                  <summary>查看本站 MITNC-1.0 许可全文</summary>
+                  <pre tabIndex={0} role="region" aria-label="本站 MITNC-1.0 许可全文">
                     {SITE_LICENSE}
                   </pre>
                 </details>

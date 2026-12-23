@@ -186,7 +186,7 @@ export default function Sidebar({
           </button>
           <a className="sidebar-nav" href={`${import.meta.env.BASE_URL}licenses/`}>
             <Scale size={17} />
-            <span>开源许可</span>
+            <span>许可与版权</span>
             <ArrowUpRight size={15} />
           </a>
           <div className="lab-note">

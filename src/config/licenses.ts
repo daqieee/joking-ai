@@ -1,4 +1,5 @@
 import siteLicense from '../../LICENSE?raw'
+import legacyMitLicense from '../../LICENSE-MIT-LEGACY.txt?raw'
 import pelicanNotice from '../../NOTICE?raw'
 import apacheLicense from '../../public/models/LICENSE-pelican-Apache-2.0.txt?raw'
 import misoLicense from '../../public/models/LICENSE-miso-MIT.txt?raw'
@@ -126,10 +127,10 @@ export const LICENSE_ENTRIES: readonly LicenseEntry[] = [
     version: 'v1 F32 · 102,016 字节',
     copyright: ['Copyright (c) 2026 Joking AI contributors'],
     description:
-      '本站原创的未训练手写 GGUF 与 scripts/build-teapot-model.mjs，通过真实矩阵计算输出 418。它是独立玩具权重，不是上游 TeapotGPT 的神经模型。',
+      '本站原创的未训练手写 GGUF，通过真实矩阵计算输出 418。既有 v1 权重为 MIT，当前生成脚本为 MITNC-1.0。它是独立玩具权重，不是上游 TeapotGPT 的神经模型。',
     projectUrl: 'https://github.com/daqieee/joking-ai',
-    licenseUrl: 'https://github.com/daqieee/joking-ai/blob/main/LICENSE',
-    licenseTexts: [{ label: '本站 MIT License 全文', text: SITE_LICENSE }],
+    licenseUrl: 'https://github.com/daqieee/joking-ai/blob/main/LICENSE-MIT-LEGACY.txt',
+    licenseTexts: [{ label: '既有权重 MIT License 全文', text: legacyMitLicense }],
   },
   {
     id: 'gemini-4-og',
@@ -138,10 +139,10 @@ export const LICENSE_ENTRIES: readonly LicenseEntry[] = [
     version: 'v1 F32 · 101,792 字节',
     copyright: ['Copyright (c) 2026 Joking AI contributors'],
     description:
-      '受元素梗图启发的非官方整活作品。本站编写模拟台词和微型 GGUF 权重，拟真档通过矩阵计算依次输出「收」「到」「。」。',
+      '受元素梗图启发的非官方整活作品。本站编写模拟台词和微型 GGUF 权重，拟真档通过矩阵计算依次输出「收」「到」「。」。既有 v1 权重为 MIT，当前文案与生成脚本为 MITNC-1.0。',
     projectUrl: 'https://github.com/daqieee/joking-ai/blob/main/scripts/build-og-model.mjs',
-    licenseUrl: 'https://github.com/daqieee/joking-ai/blob/main/LICENSE',
-    licenseTexts: [{ label: '本站 MIT License 全文', text: SITE_LICENSE }],
+    licenseUrl: 'https://github.com/daqieee/joking-ai/blob/main/LICENSE-MIT-LEGACY.txt',
+    licenseTexts: [{ label: '既有权重 MIT License 全文', text: legacyMitLicense }],
   },
   {
     id: 'acedia',

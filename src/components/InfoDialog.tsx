@@ -85,7 +85,7 @@ export default function InfoDialog({
                         <span>上游 · {model.upstream.license}</span>
                       </>
                     ) : (
-                      <span>本站原创 · MIT</span>
+                      <span>本站原创 · MITNC-1.0（权重 MIT）</span>
                     )}
                   </div>
                   <button

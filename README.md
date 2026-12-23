@@ -56,9 +56,11 @@ Acedia、Guppy 与 Miso 的拟真档仅处理当前输入，不带入聊天历�
 
 ## 许可与第三方归属
 
-本站原创代码、文档、静态预设与本站手写的 Teapot、Og 权重及生成器采用 [MIT License](LICENSE)，Copyright (c) 2026 Joking AI contributors。模型、图标与运行时分别沿用各自的许可；完整项目名称、版本、版权与许可正文见[第三方许可页](https://daqieee.github.io/joking-ai/licenses/)及 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。页面文本随站打包，打开它不会加载模型。
+自 2026-12-23 起，本站原创代码、文档、静态预设及权重生成器采用 [MITNC-1.0（MIT + NO CLAUDE License）](LICENSE)，Copyright (c) 2026 Joking AI contributors。此举表达本站对限制公众开展 AI 研究的政策的不满；MITNC 是源码公开许可，不是 OSI 意义上的开源许可。
 
-鹈鹕原始权重采用 Apache-2.0，本站提供许可全文及单独的 [NOTICE](NOTICE) 归属说明；Lucide 保留 ISC 通知，Feather 来源部分同时保留 MIT 通知。NOTICE 明确区分上游模型与本站六档静态预设，本站 MIT 不替换第三方条款。
+既有 MIT 授权不受影响，已发布的 Teapot、Og v1 GGUF 权重继续采用 [MIT](LICENSE-MIT-LEGACY.txt)，二进制及内嵌许可保持不变。模型、图标与运行时分别沿用各自的许可；完整项目名称、版本、版权与许可正文见[第三方许可页](https://daqieee.github.io/joking-ai/licenses/)及 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。页面文本随站打包，打开它不会加载模型。
+
+鹈鹕原始权重采用 Apache-2.0，本站提供许可全文及单独的 [NOTICE](NOTICE) 归属说明；Lucide 保留 ISC 通知，Feather 来源部分同时保留 MIT 通知。NOTICE 明确区分上游模型与本站六档静态预设，本站 MITNC 不替换第三方条款。
 
 ## 浏览器内实际推理
 
@@ -100,7 +102,7 @@ tests/e2e/                  # 桌面/手机生产构建验收
 playwright.config.ts        # Chromium 项目与静态预览服务
 vite.config.ts              # 固定 base: /joking-ai/
 THIRD_PARTY_NOTICES.md       # 上游、文件与许可说明
-LICENSE                     # 本站原创部分的 MIT 标准许可
+LICENSE                     # 本站原创部分的 MITNC-1.0 许可
 NOTICE                      # 本站许可范围与鹈鹕归属说明
 ```
 

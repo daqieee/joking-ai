@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const base = '/joking-ai/'
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
-const legalFiles = ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'] as const
+const legalFiles = ['LICENSE', 'LICENSE-MIT-LEGACY.txt', 'NOTICE', 'THIRD_PARTY_NOTICES.md'] as const
 
 // These extensionless documents must also remain readable in development:
 // Vite's SPA fallback would otherwise return the chat HTML for LICENSE / NOTICE.
